@@ -1,0 +1,71 @@
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --color-ink-900: 3 9 8;
+  --color-ink-800: 11 17 17;
+  --color-ink-700: 15 23 22;
+  --color-ink-600: 21 31 30;
+  --color-surface: 18 27 26;
+  --color-surface2: 23 31 30;
+  --color-stroke: 31 42 40;
+  --color-accent: 0 246 104;
+  --color-accent-dark: 8 140 71;
+  --color-accent-deep: 7 91 51;
+  --color-teal-muted: 41 87 88;
+  --color-info: 9 51 246;
+  --color-warning: 120 91 90;
+  --color-text: 232 235 239;
+  --color-muted: 154 166 168;
+  --color-contrast: 3 9 8;
+}
+
+@layer base {
+  body {
+    @apply font-body text-text;
+    min-height: 100vh;
+    background:
+      radial-gradient(1200px 800px at 80% -10%, rgba(var(--color-accent) / 0.18), transparent 60%),
+      radial-gradient(900px 700px at 10% 0%, rgba(var(--color-info) / 0.12), transparent 60%),
+      rgb(var(--color-ink-900));
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display;
+  }
+
+  button,
+  a {
+    @apply transition-transform duration-200 ease-out;
+  }
+
+  button:hover,
+  a:hover {
+    transform: translateY(-2px);
+  }
+}
+
+@layer components {
+  .panel {
+    @apply bg-surface/80 border border-stroke/60 shadow-card backdrop-blur-xl transition-transform duration-200 ease-out hover:-translate-y-0.5 hover:shadow-glow;
+  }
+
+  .panel-outline {
+    @apply bg-surface2/80 border border-stroke/60 backdrop-blur-xl transition-transform duration-200 ease-out hover:-translate-y-0.5;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-2 rounded-full border border-stroke/60 px-3 py-1 text-xs uppercase tracking-[0.2em] text-muted transition-transform duration-200 ease-out hover:-translate-y-0.5;
+  }
+
+  .soft-divider {
+    @apply h-px w-full bg-gradient-to-r from-transparent via-stroke/70 to-transparent;
+  }
+}
